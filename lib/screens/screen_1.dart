@@ -33,8 +33,8 @@ class Screen1 extends StatelessWidget {
                 children: <Widget>[
                   Padding(
                     padding: const EdgeInsets.only(
-                      left: 200,
-                      right: 200,
+                      left: 50,
+                      right: 50,
                       bottom: 10,
                     ),
                     child: TextFormField(
@@ -49,8 +49,8 @@ class Screen1 extends StatelessWidget {
                   ),
                   Padding(
                     padding: const EdgeInsets.only(
-                      left: 200,
-                      right: 200,
+                      left: 50,
+                      right: 50,
                       bottom: 20,
                     ),
                     child: TextFormField(
