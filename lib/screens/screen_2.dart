@@ -13,6 +13,7 @@ class _Screen2State extends State<Screen2> {
   bool aceptado = false;
   bool aceptado2 = false;
   bool aceptado3 = false;
+  RangeValues _rangoSalario = const RangeValues(20, 40);
 
   @override
   Widget build(BuildContext context) {
@@ -121,8 +122,24 @@ class _Screen2State extends State<Screen2> {
                       ],
                     ),
                   ),
-
-
+                  const Text('Salary'),
+                  RangeSlider(
+                    values: _rangoSalario,
+                    min: 0,
+                    max: 100,
+                    divisions: 10,
+                    activeColor: Colors.blue,
+                    inactiveColor: Colors.lightBlue.shade100,
+                    labels: RangeLabels(
+                      '${_rangoSalario.start.round()}',
+                      '${_rangoSalario.end.round()}',
+                    ),
+                    onChanged: (RangeValues nuevosValores) {
+                      setState(() {
+                        _rangoSalario = nuevosValores;
+                      });
+                    },
+                  ),
                 ],
               ),
             ),
