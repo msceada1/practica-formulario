@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:untitled/screens/screen_2.dart';
 
 class Screen1 extends StatelessWidget {
   const Screen1({super.key});
@@ -38,6 +39,12 @@ class Screen1 extends StatelessWidget {
                     ),
                     child: TextFormField(
                       decoration: const InputDecoration(hintText: 'Username'),
+                      validator: (String? value) {
+                        if (value == null || value.trim().isEmpty) {
+                          return 'please enter the username';
+                        }
+                        return null;
+                      },
                     ),
                   ),
                   Padding(
@@ -47,7 +54,28 @@ class Screen1 extends StatelessWidget {
                       bottom: 20,
                     ),
                     child: TextFormField(
+                      obscureText: true,
                       decoration: const InputDecoration(hintText: 'Password'),
+                      validator: (String? value) {
+                        if (value == null || value.trim().isEmpty) {
+                          return 'please enter the password';
+                        }
+                        return null;
+                      },
+                    ),
+                  ),
+                  Padding(
+                    padding: const .symmetric(vertical: 16.0),
+                    child: ElevatedButton(
+                      onPressed: () {
+                        if (_formKey.currentState!.validate()) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => Screen2()),
+                          );
+                        }
+                      },
+                      child: const Text('Entrar'),
                     ),
                   ),
                 ],
