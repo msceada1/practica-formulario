@@ -18,11 +18,7 @@ class _Screen2State extends State<Screen2> {
   bool aceptado3 = false;
   RangeValues _rangoSalario = const RangeValues(20, 40);
 
-  @override
-  void dispose() {
-    _workController.dispose();
-    super.dispose();
-  }
+
 
   @override
   Widget build(BuildContext context) {
